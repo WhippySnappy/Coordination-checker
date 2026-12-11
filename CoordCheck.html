@@ -7,7 +7,7 @@ See page title for the most recent date of data
 <html lang="en-US">
 
 <head>
-    <title>Corridors 12-03-26</title>
+    <title>Corridors</title>
     <meta charset="UTF-8">
     <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -275,15 +275,14 @@ See page title for the most recent date of data
         #navBar {
             position: fixed;
             background: #909090;
-            height: calc(100%);
+            height: 100dvh;
             right: 0;
             top: 0;
-            bottom: 0;
             margin: 0;
             padding: 0;
-            width: min-content;
+            width: 36px;
             font-size: 140%;
-            opacity: 0.5;
+            opacity: 0.65;
             z-index: 101;
         }
 
@@ -291,45 +290,53 @@ See page title for the most recent date of data
             text-decoration: none;
         }
 
-        ul {
+        #navBar ul {
             list-style-type: none;
-            height: calc(100%);
-            margin: auto;
+            height: 100%;
+            width: 100%;
+            margin: 0;
             padding: 0;
+            display: flex;
+            flex-direction: column;
         }
 
-        li a {
-            /*for buttons in navBar*/
-            display: block;
-            margin: auto;
-            width: 90%;
-            writing-mode: vertical-lr;
-            /*text goes up->down*/
-            text-orientation: upright;
-            /*turn text horiz*/
-            font-size: 1.75vmax;
-            border-top: dashed;
-            border-bottom: dashed;
-            border-width: 0.5px 0px;
+        #navBar li {
+            width: 100%;
+            display: flex;
+        }
+
+        #navBar li:first-child {
+            height: 10%;
+            min-height: 44px;
+        }
+
+        #navBar li:nth-child(2),
+        #navBar li:nth-child(3) {
+            height: 45%;
+        }
+
+        #navBar li a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            border-top: 0.5px dashed black;
+            border-bottom: 0.5px dashed black;
             background-color: #A5A5A5;
+            font-size: 20px;
+            touch-action: manipulation;
         }
 
         #pageUp,
         #pageDown {
-            height: 45%;
-            /*100% divided by # of buttons */
             color: white;
             font-weight: bold;
-            border-color: black;
         }
 
         #closeCorr {
-            min-height: min-content;
-            height: 10%;
-            /*100% divided by # of buttons */
             color: red;
             font-weight: bold;
-            border-color: black;
         }
 
         .corridorName {
@@ -596,7 +603,9 @@ See page title for the most recent date of data
     </div>
     <p id="directionDisplay"></p>
 
+    <footer id="version-footer" style="text-align: center; font-size: 11px; color: #000000; margin-top: 10px; padding-bottom: 12px;"></footer>
     <div class="flexi">
+
         <div class="dropdown one">
             <button onclick="DropFunction()" class="dropbtn" id="DropdownButton">Choose a Corridor</button><!---->
             <div id="myDropdown" class="dropdown-content">
@@ -6335,6 +6344,16 @@ See page title for the most recent date of data
     </div> <!--end of wrapper DIV-->
 
     <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+
+        const d = new Date(document.lastModified);
+        document.getElementById('version-footer').textContent =
+            'Updated ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
         var openCorr, dispChange;
         document.addEventListener("keydown", keydown);
         window.onload = function () {
@@ -16115,12 +16134,6 @@ See page title for the most recent date of data
                 let moveY = chosenDom.bottom - height;
                 window.scrollBy(0, moveY);
             }
-        }
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js');
-            });
         }
 
     </script>

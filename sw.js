@@ -23,10 +23,14 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Serve cached files when offline (network-first so updates load when online)
+// Serve cached files if offline or if Wi-Fi takes longer than 3 seconds
 self.addEventListener('fetch', (event) => {
+  const timeoutPromise = new Promise((_, reject) =>
+    setTimeout(() => reject(new Error('Network timeout')), 3000)
+  );
+
   event.respondWith(
-    fetch(event.request)
+    Promise.race([fetch(event.request), timeoutPromise])
       .then((response) => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));

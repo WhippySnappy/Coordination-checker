@@ -24,7 +24,8 @@ For Android
 4. (If no banner appears) Tap the three dots (⋮) in the top-right corner and select Install app or Add to Home screen.
 
 Using It Offline:
-Once the icon is on your Home Screen, tap it to launch CoordCheck in full screen. As long as you opened it once while online, it will continue to open and work without Wi-Fi or cell service.
+Once the icon is on your Home Screen, tap it to launch CoordCheck in full screen. As long as you opened it once while online, it will continue to open and work without Wi-Fi or cell service. 
+To get the latest updates it must be opened while online or it will use the last data your device has cached.
 
 
 # Coord_Checker-Scraper
