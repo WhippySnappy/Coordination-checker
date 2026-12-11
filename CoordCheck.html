@@ -9,7 +9,14 @@ See page title for the most recent date of data
 <head>
     <title>Corridors 12-03-26</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="CoordCheck">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+
     <style type="text/css">
         /*            html {
                             height: 99vh; causes page up function to scroll to top of corridor
@@ -16108,6 +16115,12 @@ See page title for the most recent date of data
                 let moveY = chosenDom.bottom - height;
                 window.scrollBy(0, moveY);
             }
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
         }
 
     </script>
