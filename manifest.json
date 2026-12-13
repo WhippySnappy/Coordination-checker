@@ -1,6 +1,6 @@
 {
-  "name": "CoordCheck",
-  "short_name": "CoordCheck",
+  "name": "Corridors",
+  "short_name": "Corridors",
   "start_url": "./CoordCheck.html",
   "display": "standalone",
   "background_color": "#ffffff",
